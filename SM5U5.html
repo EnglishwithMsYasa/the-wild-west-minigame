@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ENGLISH WITH MS YASA – LESSON 5: THE WILD WEST</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sand: #F7E3B5;
+      --cream: #FFF8E7;
+      --caramel: #C67C3B;
+      --wood: #7B431E;
+      --wood-dark: #4F2911;
+      --gold: #F5B82E;
+      --orange: #E67E22;
+      --terracotta: #C84B31;
+      --sky: #8FD3F4;
+      --sky-light: #D4F1F9;
+      --cactus: #4E9F3D;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #8FD3F4 0%, #D4F1F9 45%, #F7E3B5 45%, #E8C07D 100%);
+      min-height: 100vh;
+      margin: 0;
+      color: var(--wood-dark);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Animated clouds */
+    @keyframes floatCloud {
+      0% { transform: translateX(-180px); }
+      100% { transform: translateX(calc(100vw + 180px)); }
+    }
+    .cloud {
+      position: fixed;
+      z-index: 0;
+      opacity: 0.88;
+      pointer-events: none;
+    }
+    .cloud-1 { top: 6%; animation: floatCloud 38s linear infinite; }
+    .cloud-2 { top: 15%; animation: floatCloud 52s linear infinite; animation-delay: -18s; transform: scale(0.8); }
+    .cloud-3 { top: 24%; animation: floatCloud 44s linear infinite; animation-delay: -32s; transform: scale(0.65); }
+
+    /* Wood card styling */
+    .wood-panel {
+      background: var(--cream);
+      border: 4px solid var(--wood);
+      border-radius: 1.5rem;
+      box-shadow: 0 8px 0 var(--wood-dark), 0 14px 24px rgba(79,41,17,0.22);
+    }
+
+    .signboard {
+      background: linear-gradient(180deg, #D98E4A 0%, #B86B2B 100%);
+      border: 4px solid var(--wood-dark);
+      border-radius: 1rem;
+      box-shadow: 0 6px 0 var(--wood-dark);
+      color: #FFF8E7;
+      text-shadow: 1px 2px 0 #4F2911;
+    }
+
+    /* Chunky cowboy buttons */
+    .btn-cowboy {
+      font-family: 'Fredoka', sans-serif;
+      border: 3px solid var(--wood-dark);
+      border-radius: 1rem;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+      cursor: pointer;
+    }
+    .btn-cowboy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+    .btn-cowboy:active:not(:disabled) {
+      transform: translateY(3px);
+    }
+    .btn-gold {
+      background: linear-gradient(180deg, #FFD452 0%, #F5B82E 100%);
+      color: #4F2911;
+      box-shadow: 0 5px 0 var(--wood-dark);
+    }
+    .btn-gold:active:not(:disabled) { box-shadow: 0 2px 0 var(--wood-dark); }
+
+    .btn-terracotta {
+      background: linear-gradient(180deg, #E26347 0%, #C84B31 100%);
+      color: #FFF8E7;
+      box-shadow: 0 5px 0 var(--wood-dark);
+    }
+    .btn-terracotta:active:not(:disabled) { box-shadow: 0 2px 0 var(--wood-dark); }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #5BBCE8 0%, #3498DB 100%);
+      color: #FFF8E7;
+      box-shadow: 0 5px 0 var(--wood-dark);
+    }
+    .btn-blue:active:not(:disabled) { box-shadow: 0 2px 0 var(--wood-dark); }
+
+    .btn-green {
+      background: linear-gradient(180deg, #6CC457 0%, #4E9F3D 100%);
+      color: #FFF8E7;
+      box-shadow: 0 5px 0 var(--wood-dark);
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 var(--wood-dark); }
+
+    .btn-option {
+      background: #FFFDF7;
+      border: 3px solid #B87D4B;
+      border-radius: 1rem;
+      box-shadow: 0 4px 0 #8E5629;
+      color: #4F2911;
+      font-weight: 800;
+      transition: all 0.14s ease;
+      text-align: left;
+      cursor: pointer;
+    }
+    .btn-option:hover:not(:disabled) {
+      background: #FFF2CC;
+      border-color: var(--wood);
+      transform: translateY(-2px);
+    }
+    .btn-option.correct {
+      background: #D4F7C5 !important;
+      border-color: #2E7D32 !important;
+      box-shadow: 0 4px 0 #1B5E20 !important;
+      color: #1B5E20 !important;
+      animation: popIn 0.35s ease;
+    }
+    .btn-option.wrong {
+      background: #FFD6D6 !important;
+      border-color: #C62828 !important;
+      box-shadow: 0 4px 0 #8E0000 !important;
+      color: #8E0000 !important;
+      animation: shake 0.35s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    @keyframes bounceSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .animate-bounce-slow {
+      animation: bounceSlow 2.6s ease-in-out infinite;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Volume slider */
+    input[type="range"] {
+      accent-color: #F5B82E;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body class="relative">
+
+  <!-- Animated Drifting Clouds -->
+  <svg class="cloud cloud-1" width="140" height="60" viewBox="0 0 140 60" fill="none">
+    <path d="M30 48H110C122 48 130 40 130 30C130 21 122 14 113 14C109 6 100 2 90 2C78 2 69 9 65 18C61 16 56 15 51 15C38 15 28 24 27 36C20 36 14 41 14 48H30Z" fill="white"/>
+  </svg>
+  <svg class="cloud cloud-2" width="140" height="60" viewBox="0 0 140 60" fill="none">
+    <path d="M30 48H110C122 48 130 40 130 30C130 21 122 14 113 14C109 6 100 2 90 2C78 2 69 9 65 18C61 16 56 15 51 15C38 15 28 24 27 36C20 36 14 41 14 48H30Z" fill="white"/>
+  </svg>
+  <svg class="cloud cloud-3" width="140" height="60" viewBox="0 0 140 60" fill="none">
+    <path d="M30 48H110C122 48 130 40 130 30C130 21 122 14 113 14C109 6 100 2 90 2C78 2 69 9 65 18C61 16 56 15 51 15C38 15 28 24 27 36C20 36 14 41 14 48H30Z" fill="white"/>
+  </svg>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Persistent Header with Audio Controls -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-3 pt-3 flex flex-wrap items-center justify-between gap-2">
+    <button id="home-btn" class="btn-cowboy btn-gold px-3 py-1.5 text-sm md:text-base flex items-center gap-1.5">
+      <span>🤠</span> <span class="hidden sm:inline">Wild West Map</span>
+    </button>
+
+    <div class="flex flex-wrap items-center gap-2 bg-[#FFF8E7]/95 border-3 border-[#7B431E] rounded-2xl px-3 py-1.5 shadow-md">
+      <button id="music-toggle" class="btn-cowboy btn-green px-2.5 py-1 text-xs sm:text-sm" title="Toggle Background Music">
+        🎵 Music: OFF
+      </button>
+      <div class="flex items-center gap-1">
+        <span class="text-xs font-bold text-[#7B431E]">Vol</span>
+        <input id="volume-slider" type="range" min="0" max="1" step="0.05" value="0.35" class="w-16 sm:w-20" />
+      </div>
+      <button id="sfx-toggle" class="btn-cowboy btn-blue px-2.5 py-1 text-xs sm:text-sm" title="Toggle Sound Effects">
+        🔊 SFX: ON
+      </button>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app" class="relative z-10 w-full max-w-5xl mx-auto px-3 py-4 md:py-6 pb-16">
+    <!-- Dynamic Screens Rendered Here -->
+  </main>
+
+  <!-- Custom Reset Confirmation Modal (No alert/confirm) -->
+  <div id="reset-modal" class="fixed inset-0 bg-black/50 z-50 hidden items-center justify-center p-4">
+    <div class="wood-panel max-w-md w-full p-6 text-center">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 class="text-2xl font-bold text-[#7B431E] mb-2">Reset All Progress?</h3>
+      <p class="text-[#5C3618] mb-5 font-semibold">This will erase all unlocked levels and earned sheriff badges. Are you sure, partner?</p>
+      <div class="flex justify-center gap-3">
+        <button id="cancel-reset-btn" class="btn-cowboy btn-blue px-5 py-2">Cancel</button>
+        <button id="confirm-reset-btn" class="btn-cowboy btn-terracotta px-5 py-2">Yes, Reset</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. WEB AUDIO API – CHEERFUL, KIDDY, PLAYFUL COWBOY MUSIC & SFX ENGINE
+     *************************************************************************/
+    const AudioEngine = (() => {
+      let ctx = null;
+      let musicOn = false;
+      let sfxOn = true;
+      let volume = 0.35;
+      let musicInterval = null;
+      let step = 0;
+
+      // Cheerful major-key cowboy tune notes (G major / pentatonic bounce)
+      const melody = [
+        392.00, 440.00, 493.88, 587.33,  // G4 A4 B4 D5
+        659.25, 587.33, 493.88, 440.00,  // E5 D5 B4 A4
+        392.00, 493.88, 587.33, 493.88,  // G4 B4 D5 B4
+        440.00, 392.00, 329.63, 392.00   // A4 G4 E4 G4
+      ];
+      const bass = [
+        196.00, 0, 146.83, 0, // G3 / D3 alternating
+        196.00, 0, 146.83, 0,
+        164.81, 0, 130.81, 0, // E3 / C3
+        146.83, 0, 196.00, 0  // D3 / G3
+      ];
+
+      function init() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume();
+        }
+      }
+
+      // Banjo-style bright pluck
+      function playBanjo(freq, time, dur = 0.18, vol = 0.22) {
+        if (!ctx || !freq) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(vol * volume, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(time);
+        osc.stop(time + dur);
+      }
+
+      // Acoustic bass bounce
+      function playBass(freq, time) {
+        if (!ctx || !freq) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, time);
+        gain.gain.setValueAtTime(0.28 * volume, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.22);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(time);
+        osc.stop(time + 0.22);
+      }
+
+      // Playful clapping percussion using noise burst
+      function playClap(time) {
+        if (!ctx) return;
+        const bufferSize = ctx.sampleRate * 0.06;
+        const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.25));
+        }
+        const noise = ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1800;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.14 * volume, time);
+        gain.gain.exponentialRampToValueAtTime(0.001, time + 0.06);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        noise.start(time);
+      }
+
+      function tick() {
+        if (!musicOn || !ctx) return;
+        const now = ctx.currentTime;
+        const i = step % melody.length;
+        playBanjo(melody[i], now, 0.16, 0.22);
+        if (bass[i] > 0) playBass(bass[i], now);
+        if (i % 2 === 1) playClap(now);
+        step++;
+      }
+
+      function toggleMusic() {
+        init();
+        musicOn = !musicOn;
+        if (musicOn) {
+          if (musicInterval) clearInterval(musicInterval);
+          musicInterval = setInterval(tick, 220); // ~136 BPM upbeat gallop!
+        } else {
+          if (musicInterval) {
+            clearInterval(musicInterval);
+            musicInterval = null;
+          }
+        }
+        updateUI();
+      }
+
+      function toggleSFX() {
+        init();
+        sfxOn = !sfxOn;
+        updateUI();
+      }
+
+      function setVolume(val) {
+        volume = parseFloat(val);
+      }
+
+      function playClick() {
+        if (!sfxOn) return;
+        init();
+        const now = ctx.currentTime;
+        playBanjo(520, now, 0.05, 0.18);
+      }
+
+      function playCorrect() {
+        if (!sfxOn) return;
+        init();
+        const now = ctx.currentTime;
+        playBanjo(523.25, now, 0.12, 0.28);
+        playBanjo(659.25, now + 0.09, 0.12, 0.28);
+        playBanjo(783.99, now + 0.18, 0.25, 0.30);
+      }
+
+      function playWrong() {
+        if (!sfxOn) return;
+        init();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(280, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.25);
+        gain.gain.setValueAtTime(0.28, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+
+      function playBadgeFanfare() {
+        if (!sfxOn) return;
+        init();
+        const now = ctx.currentTime;
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((n, idx) => {
+          playBanjo(n, now + idx * 0.11, idx === 3 ? 0.45 : 0.16, 0.30);
+        });
+      }
+
+      function updateUI() {
+        const mBtn = document.getElementById('music-toggle');
+        const sBtn = document.getElementById('sfx-toggle');
+        if (mBtn) mBtn.textContent = musicOn ? '🎵 Music: ON' : '🎵 Music: OFF';
+        if (sBtn) sBtn.textContent = sfxOn ? '🔊 SFX: ON' : '🔇 SFX: OFF';
+      }
+
+      return { toggleMusic, toggleSFX, setVolume, playClick, playCorrect, playWrong, playBadgeFanfare, updateUI };
+    })();
+
+    /*************************************************************************
+     * 2. CONFETTI ANIMATION
+     *************************************************************************/
+    function launchConfetti(durationMs = 3200) {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#F5B82E', '#E67E22', '#C84B31', '#4E9F3D', '#5BBCE8', '#FFF8E7'];
+      const pieces = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speed: Math.random() * 4 + 3,
+        angle: Math.random() * 360,
+        spin: Math.random() * 6 - 3
+      }));
+
+      const end = Date.now() + durationMs;
+      function frame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.speed;
+          p.angle += p.spin;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        if (Date.now() < end) {
+          requestAnimationFrame(frame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      frame();
+    }
+
+    /*************************************************************************
+     * 3. INLINE SVG ILLUSTRATIONS (Characters, Badges, Trophy, Scenery)
+     *************************************************************************/
+    const SVGs = {
+      sheriff: `
+        <svg viewBox="0 0 120 130" class="w-28 h-28 md:w-36 md:h-36 mx-auto drop-shadow-md">
+          <!-- Hat -->
+          <ellipse cx="60" cy="36" rx="44" ry="11" fill="#8B4513" stroke="#4F2911" stroke-width="3"/>
+          <path d="M36 35 C36 12, 84 12, 84 35 Z" fill="#A0522D" stroke="#4F2911" stroke-width="3"/>
+          <rect x="37" y="29" width="46" height="6" rx="2" fill="#F5B82E"/>
+          <!-- Head -->
+          <circle cx="60" cy="58" r="22" fill="#FCD5B5" stroke="#4F2911" stroke-width="3"/>
+          <!-- Eyes & Smile -->
+          <circle cx="52" cy="55" r="3" fill="#4F2911"/>
+          <circle cx="68" cy="55" r="3" fill="#4F2911"/>
+          <path d="M51 66 Q60 74 69 66" stroke="#4F2911" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Rosy Cheeks -->
+          <circle cx="46" cy="62" r="3.5" fill="#F29F9F" opacity="0.7"/>
+          <circle cx="74" cy="62" r="3.5" fill="#F29F9F" opacity="0.7"/>
+          <!-- Bandana -->
+          <path d="M40 77 L80 77 L60 98 Z" fill="#C84B31" stroke="#4F2911" stroke-width="3"/>
+          <!-- Body/Vest -->
+          <rect x="34" y="80" width="52" height="40" rx="12" fill="#5D4037" stroke="#4F2911" stroke-width="3"/>
+          <rect x="48" y="80" width="24" height="40" fill="#FFF8E7"/>
+          <!-- Star Badge -->
+          <polygon points="73,90 75,95 81,95 76,98 78,104 73,100 68,104 70,98 65,95 71,95" fill="#F5B82E" stroke="#4F2911" stroke-width="1.2"/>
+        </svg>`,
+      cowgirl: `
+        <svg viewBox="0 0 120 130" class="w-28 h-28 md:w-36 md:h-36 mx-auto drop-shadow-md">
+          <!-- Hat -->
+          <ellipse cx="60" cy="36" rx="44" ry="11" fill="#C84B31" stroke="#4F2911" stroke-width="3"/>
+          <path d="M36 35 C36 12, 84 12, 84 35 Z" fill="#E26347" stroke="#4F2911" stroke-width="3"/>
+          <rect x="37" y="29" width="46" height="6" rx="2" fill="#FFF8E7"/>
+          <!-- Braids -->
+          <path d="M38 56 Q26 70 32 88" stroke="#6B3A1E" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M82 56 Q94 70 88 88" stroke="#6B3A1E" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <!-- Head -->
+          <circle cx="60" cy="58" r="22" fill="#FCD5B5" stroke="#4F2911" stroke-width="3"/>
+          <!-- Eyes & Smile -->
+          <circle cx="52" cy="55" r="3" fill="#4F2911"/>
+          <circle cx="68" cy="55" r="3" fill="#4F2911"/>
+          <path d="M51 65 Q60 74 69 65" stroke="#4F2911" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <circle cx="46" cy="62" r="3.5" fill="#F29F9F" opacity="0.7"/>
+          <circle cx="74" cy="62" r="3.5" fill="#F29F9F" opacity="0.7"/>
+          <!-- Shirt -->
+          <rect x="36" y="80" width="48" height="40" rx="12" fill="#3498DB" stroke="#4F2911" stroke-width="3"/>
+          <path d="M40 80 L80 80 L60 95 Z" fill="#F5B82E" stroke="#4F2911" stroke-width="2.5"/>
+        </svg>`,
+      cactus: `
+        <svg viewBox="0 0 60 80" class="w-12 h-16">
+          <rect x="22" y="15" width="16" height="60" rx="8" fill="#4E9F3D" stroke="#2D5E23" stroke-width="3"/>
+          <path d="M22 45 H12 A6 6 0 0 1 6 39 V28" fill="none" stroke="#4E9F3D" stroke-width="10" stroke-linecap="round"/>
+          <path d="M38 38 H48 A6 6 0 0 0 54 32 V22" fill="none" stroke="#4E9F3D" stroke-width="10" stroke-linecap="round"/>
+        </svg>`,
+      badge: (color = '#F5B82E', size = 'w-14 h-14') => `
+        <svg viewBox="0 0 64 64" class="${size} drop-shadow">
+          <polygon points="32,4 39,22 58,22 43,34 49,53 32,41 15,53 21,34 6,22 25,22" fill="${color}" stroke="#4F2911" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="32" cy="4" r="3.5" fill="${color}" stroke="#4F2911" stroke-width="2"/>
+          <circle cx="58" cy="22" r="3.5" fill="${color}" stroke="#4F2911" stroke-width="2"/>
+          <circle cx="49" cy="53" r="3.5" fill="${color}" stroke="#4F2911" stroke-width="2"/>
+          <circle cx="15" cy="53" r="3.5" fill="${color}" stroke="#4F2911" stroke-width="2"/>
+          <circle cx="6" cy="22" r="3.5" fill="${color}" stroke="#4F2911" stroke-width="2"/>
+          <circle cx="32" cy="30" r="8" fill="#FFF8E7" stroke="#4F2911" stroke-width="2"/>
+        </svg>`,
+      trophy: `
+        <svg viewBox="0 0 120 120" class="w-32 h-32 mx-auto drop-shadow-lg animate-bounce-slow">
+          <path d="M35 20 H85 V50 C85 70 72 80 60 80 C48 80 35 70 35 50 Z" fill="#F5B82E" stroke="#4F2911" stroke-width="4"/>
+          <path d="M35 30 H20 C18 45 25 56 38 56" fill="none" stroke="#F5B82E" stroke-width="6" stroke-linecap="round"/>
+          <path d="M85 30 H100 C102 45 95 56 82 56" fill="none" stroke="#F5B82E" stroke-width="6" stroke-linecap="round"/>
+          <rect x="52" y="80" width="16" height="16" fill="#D99B16" stroke="#4F2911" stroke-width="3"/>
+          <rect x="34" y="96" width="52" height="12" rx="4" fill="#7B431E" stroke="#4F2911" stroke-width="3"/>
+          <polygon points="60,36 63,45 72,45 65,50 68,59 60,53 52,59 55,50 48,45 57,45" fill="#FFF8E7" stroke="#4F2911" stroke-width="1.5"/>
+        </svg>`
+    };
+
+    /*************************************************************************
+     * 4. GAME DATA – EXACTLY 5 LEVELS, 100 UNIQUE, NON-REPETITIVE MCQs
+     *************************************************************************/
+    const GAME_DATA = {
+      levels: [
+        {
+          id: 1,
+          title: "LEVEL 1 – THE WILD WEST VOCABULARY TRAIL",
+          shortTitle: "Vocabulary Trail",
+          badgeName: "Wild West Vocabulary Badge",
+          badgeColor: "#E67E22",
+          icon: "🤠",
+          intro: "Welcome to the dusty trail, partner! Use the 9 official Wild West words (sheriff, robber, saddle, wagon, barrel, pistol, jail, rope, handcuffs) to complete all 20 sentences. Get 20/20 to earn your first badge!",
+          grammarHtml: null,
+          questions: [
+            { q: "Jeremy is a law officer in Texas who protects the town. He is also called a __________.", options: ["robber", "sheriff", "wagon"], answer: 1 },
+            { q: "Before riding his horse, Daniel placed a leather __________ on its back so he could sit comfortably.", options: ["saddle", "barrel", "rope"], answer: 0 },
+            { q: "The man stole bags of gold from the bank and ran away. He was a __________.", options: ["sheriff", "pistol", "robber"], answer: 2 },
+            { q: "The cowboy used a strong __________ to tie his horse to the wooden post.", options: ["rope", "wagon", "pistol"], answer: 0 },
+            { q: "After catching the thief, the officer snapped metal __________ around his wrists.", options: ["barrels", "handcuffs", "saddles"], answer: 1 },
+            { q: "The farmer loaded hay and vegetables into a large wooden __________ to take to market.", options: ["wagon", "jail", "saddle"], answer: 0 },
+            { q: "Drinking water was kept cool inside a round wooden __________ outside the ranch house.", options: ["handcuff", "barrel", "pistol"], answer: 1 },
+            { q: "The arrested bank thief was locked inside the town __________ until the judge arrived.", options: ["barrel", "wagon", "jail"], answer: 2 },
+            { q: "In old Wild West stories, the sheriff carried a __________ on his belt for protection.", options: ["pistol", "barrel", "saddle"], answer: 0 },
+            { q: "Every morning, the __________ walked down Main Street to make sure everyone was safe.", options: ["robber", "rope", "sheriff", "wagon"], answer: 2 },
+            { q: "Two horses pulled the heavy __________ across the sandy desert trail.", options: ["wagon", "pistol", "jail", "rope"], answer: 0 },
+            { q: "Maya tightened the strap on her __________ so she wouldn't slide off her pony.", options: ["jail", "saddle", "handcuffs", "barrel"], answer: 1 },
+            { q: "The clever __________ hid behind the rocks with the stolen coins.", options: ["sheriff", "robber", "saddle", "barrel"], answer: 1 },
+            { q: "When the rainstorm came, the villagers collected water in a big __________.", options: ["barrel", "rope", "pistol", "jail"], answer: 0 },
+            { q: "He threw a looped __________ over the fence post during the cowboy show.", options: ["jail", "handcuffs", "rope", "wagon"], answer: 2 },
+            { q: "The metal __________ clicked shut so the prisoner could not escape.", options: ["saddles", "handcuffs", "barrels", "wagons"], answer: 1 },
+            { q: "Inside the __________ were small iron bars on the window and a wooden bench.", options: ["saddle", "jail", "wagon", "rope"], answer: 1 },
+            { q: "The guard checked his __________ before going on night patrol around the bank.", options: ["pistol", "barrel", "wagon", "saddle"], answer: 0 },
+            { q: "The masked __________ jumped onto his horse and raced toward the canyon.", options: ["jail", "sheriff", "robber", "rope"], answer: 2 },
+            { q: "The __________ thanked the brave children for helping find the missing key.", options: ["sheriff", "barrel", "handcuffs", "wagon"], answer: 0 }
+          ]
+        },
+        {
+          id: 2,
+          title: "LEVEL 2 – THE MATERIALS WORKSHOP",
+          shortTitle: "Materials Workshop",
+          badgeName: "Materials Master Badge",
+          badgeColor: "#3498DB",
+          icon: "🛠️",
+          intro: "Step inside the workshop! Decide whether each sentence tells us the MATERIAL (made of) or the PURPOSE (used for). Every question has just two choices!",
+          grammarHtml: `
+            <div class="grid md:grid-cols-2 gap-4 text-left">
+              <div class="bg-[#FFF2CC] border-2 border-[#C67C3B] rounded-xl p-4">
+                <h4 class="font-display text-lg font-bold text-[#7B431E] mb-1">🧱 MADE OF (Material)</h4>
+                <p class="text-sm mb-2">Use <b>made of</b> to tell what material something consists of (wood, metal, plastic, glass, paper, leather, wool, rubber).</p>
+                <ul class="text-sm list-disc pl-5 space-y-1">
+                  <li>Books are <b>made of</b> paper.</li>
+                  <li>A saddle is <b>made of</b> leather.</li>
+                  <li>Handcuffs are <b>made of</b> metal.</li>
+                </ul>
+              </div>
+              <div class="bg-[#D4F1F9] border-2 border-[#3498DB] rounded-xl p-4">
+                <h4 class="font-display text-lg font-bold text-[#1E5F8C] mb-1">🎯 USED FOR (Purpose)</h4>
+                <p class="text-sm mb-2">Use <b>used for</b> to tell the purpose or job of an object (often followed by a verb ending in <b>-ing</b>).</p>
+                <ul class="text-sm list-disc pl-5 space-y-1">
+                  <li>A rope is <b>used for</b> tying things.</li>
+                  <li>A barrel is <b>used for</b> storing water.</li>
+                  <li>A wagon is <b>used for</b> carrying goods.</li>
+                </ul>
+              </div>
+            </div>
+          `,
+          questions: [
+            { q: "Books are __________ paper.", options: ["made of", "used for"], answer: 0 },
+            { q: "A rope is __________ tying things together.", options: ["made of", "used for"], answer: 1 },
+            { q: "A window is __________ glass.", options: ["made of", "used for"], answer: 0 },
+            { q: "A wagon is __________ carrying heavy goods.", options: ["made of", "used for"], answer: 1 },
+            { q: "The cowboy's saddle is often __________ leather.", options: ["made of", "used for"], answer: 0 },
+            { q: "A barrel is __________ storing water and other liquids.", options: ["made of", "used for"], answer: 1 },
+            { q: "Handcuffs are usually __________ metal.", options: ["made of", "used for"], answer: 0 },
+            { q: "A pair of scissors is __________ cutting paper.", options: ["made of", "used for"], answer: 1 },
+            { q: "Warm winter sweaters are often __________ wool.", options: ["made of", "used for"], answer: 0 },
+            { q: "A saddle is __________ sitting comfortably while riding a horse.", options: ["made of", "used for"], answer: 1 },
+            { q: "A cowboy's toy water bottle is __________ plastic.", options: ["made of", "used for"], answer: 0 },
+            { q: "A jail is __________ keeping arrested robbers safe and locked away.", options: ["made of", "used for"], answer: 1 },
+            { q: "The cabin door and wooden barrel are __________ wood.", options: ["made of", "used for"], answer: 0 },
+            { q: "A rubber eraser is __________ removing pencil marks.", options: ["made of", "used for"], answer: 1 },
+            { q: "Rain boots and car tires are __________ rubber.", options: ["made of", "used for"], answer: 0 },
+            { q: "A lantern is __________ lighting up dark trails at night.", options: ["made of", "used for"], answer: 1 },
+            { q: "The sheriff's shiny star badge is __________ metal.", options: ["made of", "used for"], answer: 0 },
+            { q: "A compass is __________ finding the right direction in the desert.", options: ["made of", "used for"], answer: 1 },
+            { q: "Cowboy boots are commonly __________ leather.", options: ["made of", "used for"], answer: 0 },
+            { q: "A spoon is __________ eating soup and stew.", options: ["made of", "used for"], answer: 1 }
+          ]
+        },
+        {
+          id: 3,
+          title: "LEVEL 3 – THE SHERIFF'S APOSTROPHE CHALLENGE",
+          shortTitle: "Apostrophe Challenge",
+          badgeName: "Possessive Master Badge",
+          badgeColor: "#9B59B6",
+          icon: "✍️",
+          intro: "The sheriff's signs are missing their apostrophes! Choose the correctly written possessive noun for all 20 questions.",
+          grammarHtml: `
+            <div class="grid md:grid-cols-3 gap-3 text-left text-sm">
+              <div class="bg-[#FFF2CC] border-2 border-[#C67C3B] rounded-xl p-3">
+                <h4 class="font-display font-bold text-[#7B431E] mb-1">1. Singular Noun (+ 's)</h4>
+                <p>One person or thing:</p>
+                <p class="mt-1 font-bold">the sheriff's office<br>the horse's saddle</p>
+              </div>
+              <div class="bg-[#E8F8E5] border-2 border-[#4E9F3D] rounded-xl p-3">
+                <h4 class="font-display font-bold text-[#2D5E23] mb-1">2. Regular Plural (+ ')</h4>
+                <p>Ends in <b>s</b> → apostrophe AFTER <b>s</b>:</p>
+                <p class="mt-1 font-bold">the cowboys' horses<br>the farmers' wagons</p>
+              </div>
+              <div class="bg-[#F3E5F5] border-2 border-[#9B59B6] rounded-xl p-3">
+                <h4 class="font-display font-bold text-[#5E2C73] mb-1">3. Irregular Plural (+ 's)</h4>
+                <p>Does NOT end in <b>s</b> → add <b>'s</b>:</p>
+                <p class="mt-1 font-bold">the children's toys<br>the men's hats</p>
+              </div>
+            </div>
+          `,
+          questions: [
+            // 7 Singular
+            { q: "The __________ office was right next to the town bank.", options: ["sheriffs", "sheriff's", "sheriffs'"], answer: 1 },
+            { q: "The __________ saddle was polished until it shone.", options: ["horse's", "horses'", "horses"], answer: 0 },
+            { q: "Everyone saw the __________ red bandana on the fence.", options: ["cowboys", "cowboys'", "cowboy's"], answer: 2 },
+            { q: "The __________ bag of coins was found inside the wagon.", options: ["robber's", "robbers'", "robbers"], answer: 0 },
+            { q: "My __________ favorite storybook is about the Wild West.", options: ["sisters", "sister's", "sisters'"], answer: 1 },
+            { q: "We parked near the __________ wooden barn.", options: ["farmers", "farmers'", "farmer's"], answer: 2 },
+            { q: "The __________ tail wagged happily when he got a treat.", options: ["puppy's", "puppys'", "puppys"], answer: 0 },
+            // 7 Regular Plural
+            { q: "All the __________ horses were tied outside the ranch.", options: ["cowboy's", "cowboys", "cowboys'"], answer: 2 },
+            { q: "The __________ wagons were full of fresh corn and pumpkins.", options: ["farmers'", "farmer's", "farmers"], answer: 0 },
+            { q: "Please put the __________ notebooks on the big shelf.", options: ["students", "students'", "student's"], answer: 1 },
+            { q: "Both __________ hats blew off during the desert wind.", options: ["brothers'", "brother's", "brothers"], answer: 0 },
+            { q: "The two __________ cages were cleaned by the helper.", options: ["birds", "bird's", "birds'"], answer: 2 },
+            { q: "All the __________ desks were neatly arranged for class.", options: ["teacher's", "teachers'", "teachers"], answer: 1 },
+            { q: "The __________ campfires glowed brightly under the stars.", options: ["travelers'", "traveler's", "travelers"], answer: 0 },
+            // 6 Irregular Plural
+            { q: "Have you seen the __________ backpacks near the gate?", options: ["childrens'", "children's", "childrens"], answer: 1 },
+            { q: "The __________ leather boots stood by the cabin door.", options: ["mens'", "mens", "men's"], answer: 2 },
+            { q: "The __________ colorful shawls hung neatly in the shop.", options: ["women's", "womens'", "womens"], answer: 0 },
+            { q: "The __________ cheese disappeared from the kitchen table.", options: ["mices'", "mice's", "mices"], answer: 1 },
+            { q: "All the __________ wool was used to make warm blankets.", options: ["sheeps'", "sheeps", "sheep's"], answer: 2 },
+            { q: "The __________ tiny footprints led across the muddy yard.", options: ["children's", "childrens'", "childrens"], answer: 0 }
+          ]
+        },
+        {
+          id: 4,
+          title: "LEVEL 4 – THE TIME TRAVELING RANCH: USED TO",
+          shortTitle: "Time Traveling Ranch",
+          badgeName: "Time Traveler Badge",
+          badgeColor: "#1ABC9C",
+          icon: "⏳",
+          intro: "Jump in the time machine! Compare life in the Wild West with today using USED TO, DIDN'T USE TO, and DID ... USE TO?",
+          grammarHtml: `
+            <div class="grid md:grid-cols-3 gap-3 text-left text-sm">
+              <div class="bg-[#E8F8E5] border-2 border-[#4E9F3D] rounded-xl p-3">
+                <h4 class="font-display font-bold text-[#2D5E23] mb-1">✅ Affirmative</h4>
+                <p>Subject + <b>used to</b> + base verb</p>
+                <p class="mt-1 italic">Cowboys <b>used to ride</b> horses.</p>
+              </div>
+              <div class="bg-[#FFEAEA] border-2 border-[#C84B31] rounded-xl p-3">
+                <h4 class="font-display font-bold text-[#8E0000] mb-1">❌ Negative</h4>
+                <p>Subject + <b>didn't use to</b> + base verb</p>
+                <p class="mt-1 italic">People <b>didn't use to have</b> phones.</p>
+              </div>
+              <div class="bg-[#D4F1F9] border-2 border-[#3498DB] rounded-xl p-3">
+                <h4 class="font-display font-bold text-[#1E5F8C] mb-1">❓ Interrogative</h4>
+                <p><b>Did</b> + subject + <b>use to</b> + base verb?</p>
+                <p class="mt-1 italic"><b>Did</b> they <b>use to</b> send letters?<br>Yes, they did. / No, they didn't.</p>
+              </div>
+            </div>
+          `,
+          questions: [
+            // 7 Affirmative
+            { q: "Cowboys __________ ride horses to travel across the countryside.", options: ["used to", "use to", "didn't used to", "using to"], answer: 0 },
+            { q: "Farmers __________ use strong horses to pull plows in the fields.", options: ["use to", "used to", "using to", "did used to"], answer: 1 },
+            { q: "My grandfather __________ travel to town by wagon when he was a boy.", options: ["use to", "uses to", "used to", "using to"], answer: 2 },
+            { q: "People __________ send paper letters before email was invented.", options: ["used to", "use to", "using to", "were used"], answer: 0 },
+            { q: "Families __________ light oil lamps at night to read books.", options: ["use to", "used to", "are using to", "did used to"], answer: 1 },
+            { q: "Ranchers __________ wear wide hats to block the bright desert sun.", options: ["using to", "use to", "used to", "did use"], answer: 2 },
+            { q: "Years ago, townspeople __________ fetch water from a wooden well.", options: ["used to", "use to", "uses to", "didn't used"], answer: 0 },
+            // 7 Negative
+            { q: "People __________ have smartphones in the Wild West.", options: ["didn't used to", "didn't use to", "don't used to", "doesn't use to"], answer: 1 },
+            { q: "Cowboys __________ fly in airplanes to visit other towns.", options: ["didn't use to", "didn't used to", "doesn't use to", "not use to"], answer: 0 },
+            { q: "Children in 1880 __________ watch cartoons on tablets.", options: ["don't used to", "didn't used to", "didn't use to", "aren't use to"], answer: 2 },
+            { q: "My great-grandma __________ buy snacks from a supermarket with automatic doors.", options: ["didn't use to", "didn't used to", "not used to", "don't use to"], answer: 0 },
+            { q: "Old towns __________ have electric streetlights on every corner.", options: ["didn't used to", "didn't use to", "doesn't used to", "wasn't use to"], answer: 1 },
+            { q: "Settlers __________ order pizza online after a long day.", options: ["don't used to", "didn't used to", "didn't use to", "haven't use to"], answer: 2 },
+            { q: "Wagons __________ have air conditioning during hot summers.", options: ["didn't use to", "didn't used to", "not use to", "doesn't use to"], answer: 0 },
+            // 6 Interrogative
+            { q: "__________ cowboys use to wear boots when riding?", options: ["Do", "Does", "Did", "Are"], answer: 2 },
+            { q: "Did people use to communicate through smartphones? __________", options: ["Yes, they used.", "Yes, they do.", "No, they didn't.", "No, they don't used."], answer: 2 },
+            { q: "Did farmers __________ use tractors in the 1800s?", options: ["used to", "use to", "using to", "uses to"], answer: 1 },
+            { q: "Did children use to write on small chalkboards at school? __________", options: ["Yes, they did.", "Yes, they used.", "No, they don't.", "Yes, they are."], answer: 0 },
+            { q: "What did people __________ eat on long wagon trips?", options: ["used to", "using to", "use to", "uses to"], answer: 2 },
+            { q: "__________ your grandparents use to live on a farm?", options: ["Do", "Did", "Are", "Were"], answer: 1 }
+          ]
+        },
+        {
+          id: 5,
+          title: "LEVEL 5 – THE ULTIMATE WILD WEST READING ADVENTURE",
+          shortTitle: "Reading Adventure",
+          badgeName: "Golden Sheriff Badge",
+          badgeColor: "#F5B82E",
+          icon: "🏆",
+          intro: "Final mission, Sheriff! Read 4 exciting stories carefully and answer all 5 questions for each passage. Get 20/20 to earn the Golden Sheriff Badge!",
+          grammarHtml: null,
+          passages: [
+            {
+              title: "Passage 1: The Mystery of the Missing Horse",
+              text: "One sunny morning in Silver Creek, a young cowboy named Leo walked out to the wooden stable to feed his horse, Lightning. Suddenly, Leo gasped. The stable gate was open, and Lightning was gone! Leo ran straight to the sheriff’s office for help. Sheriff Baker listened carefully and grabbed his notebook. Together, they hurried back to the stable to search for clues. Near the fence, Leo spotted shiny red apples half-eaten on the ground. Next to the apple peels were clear horseshoe prints leading east toward the green meadow. Sheriff Baker smiled and pointed down the dusty path. 'I don't think a robber took Lightning,' he said. 'Those footprints are small and neat, and someone was looking for a tasty snack!' Following the trail past three big cacti and a wooden barrel, they heard a cheerful whinny. Lightning was happily grazing beside a sparkling stream near the meadow fence. Leo hugged his horse and thanked the sheriff. With a smile, they walked Lightning safely back to the stable and latched the gate tightly.",
+              questions: [
+                { q: "What is the main idea of this story?", options: ["Leo learns how to build a new wooden stable.", "Leo and Sheriff Baker solve the mystery of a missing horse.", "A robber steals all the apples in Silver Creek.", "Sheriff Baker buys a new horse at the meadow."], answer: 1 },
+                { q: "Who did Leo ask for help first?", options: ["His neighbor", "The farmer", "Sheriff Baker", "His teacher"], answer: 2 },
+                { q: "What clues did Leo and the sheriff find near the fence?", options: ["A broken saddle and a rope", "Half-eaten red apples and horseshoe prints", "A lost cowboy hat and a pistol", "A locked wagon and a golden coin"], answer: 1 },
+                { q: "Why did Sheriff Baker think Lightning was not stolen by a robber?", options: ["The prints led to a tasty snack in the meadow.", "The stable door was still locked.", "A neighbor saw Lightning fly away.", "There were no horseshoes on Lightning."], answer: 0 },
+                { q: "In the story, the word 'grazing' most likely means:", options: ["sleeping loudly", "eating grass", "running fast", "jumping high"], answer: 1 }
+              ]
+            },
+            {
+              title: "Passage 2: The Secret of the Dreamcatcher",
+              text: "When Maya visited her grandmother’s house during school break, she noticed a small round hoop decorated with a delicate web and soft feathers hanging near the window. 'That is a dreamcatcher,' her grandmother explained kindly. 'Dreamcatchers come from the Ojibwe, or Anishinaabe, tradition, though many people admire and display them today.' Maya sat down curiously as her grandmother continued. She explained that Indigenous North American communities are very diverse, and each nation has its own unique history, art, and traditions. In Ojibwe tradition, the web of a dreamcatcher was originally crafted to protect sleeping children and reflect good dreams while letting bad dreams fade away with the morning light. Maya gently admired the careful weaving and realized how much patience it took to make. Her grandmother reminded her that whenever we learn about another community’s culture, it is important to listen respectfully and appreciate the meaning behind its crafts. Maya smiled and promised to share what she learned accurately with her classmates.",
+              questions: [
+                { q: "What is the main idea of the passage?", options: ["How to sell crafts at a school fair", "Maya learns about the Ojibwe origin of dreamcatchers and cultural respect", "Maya loses her favorite feather at her grandmother's house", "Why all Indigenous communities have the exact same traditions"], answer: 1 },
+                { q: "Who teaches Maya about the dreamcatcher?", options: ["Her teacher", "Her cousin", "Her grandmother", "Her friend"], answer: 2 },
+                { q: "According to the passage, which tradition are dreamcatchers particularly associated with?", options: ["Ojibwe (Anishinaabe) tradition", "Cowboy ranch tradition", "Old railroad tradition", "Silver Creek tradition"], answer: 0 },
+                { q: "What important lesson does Maya’s grandmother share?", options: ["All cultures are completely identical.", "We should listen respectfully and learn accurately about other cultures.", "Only adults are allowed to look at art.", "Crafts should never be shared with classmates."], answer: 1 },
+                { q: "In the story, the word 'diverse' means:", options: ["having many different kinds and traditions", "being very small and hidden", "all looking the exact same", "made only of metal"], answer: 0 }
+              ]
+            },
+            {
+              title: "Passage 3: The Brave Girl of the Wild West",
+              text: "The little town of Sunnybrook was usually peaceful, but one windy afternoon, a sudden dust storm rolled across the valley. The wooden water wagon near the town square tipped over, spilling half of the barrels onto the street. Strong gusts blew loose hats and baskets everywhere. Ten-year-old Clara saw that Mrs. Jenkins, the baker, was struggling to keep her shop shutters closed. Instead of hiding indoors, Clara grabbed a sturdy rope from the porch and called out to her older brother and friends. 'Let's work together!' she shouted over the wind. Clara tied the shutters tightly while her friends helped roll the empty barrels into a sheltered corner so they wouldn't hurt anyone. Working quickly as a team, they secured the wagon wheels with heavy wooden blocks. Soon the wind calmed down, and the sky turned bright blue again. The townspeople clapped and cheered for Clara. She proved that even a young person with courage and teamwork can solve a big problem.",
+              questions: [
+                { q: "What is the main idea of this story?", options: ["Clara bakes a pie during a storm.", "Clara shows courage and teamwork to help her town during a dust storm.", "Mrs. Jenkins moves to a new valley.", "The sheriff arrests a windstorm."], answer: 1 },
+                { q: "Why did Clara call out to her brother and friends?", options: ["She wanted to play hide-and-seek.", "She knew they could solve the problem faster by working together.", "She lost her hat in the bakery.", "She wanted them to ride horses away."], answer: 1 },
+                { q: "What happened to the water wagon during the storm?", options: ["It rolled into the river.", "It tipped over and spilled barrels onto the street.", "It turned into a wooden bench.", "It disappeared behind a cactus."], answer: 1 },
+                { q: "What can we infer about Clara’s character?", options: ["She is shy and afraid to help.", "She is brave, helpful, and a good leader.", "She only cares about her own toys.", "She dislikes working with friends."], answer: 1 },
+                { q: "In the passage, the word 'sturdy' means:", options: ["weak and easily broken", "strong and solid", "very tiny", "loud and scary"], answer: 1 }
+              ]
+            },
+            {
+              title: "Passage 4: A Visit to an Indigenous Community",
+              text: "Last Saturday, Sam’s Grade 5 class visited a community cultural center hosted by a local Indigenous nation. Before entering, their teacher reminded them that Indigenous North American communities are living, modern communities with diverse languages, histories, and arts. Inside the bright hall, a community educator named Ms. Tallbear welcomed the students warmly. She showed them colorful beadwork, woven baskets, and contemporary paintings created by artists living in the town today. Afterward, everyone gathered in a circle to listen to a traditional story about caring for the land and rivers. Sam raised his hand and asked respectful questions about how the artists chose their colors and patterns. Ms. Tallbear smiled and explained that every design reflects creativity, family memories, and pride in their community’s heritage. On the bus ride back to school, Sam wrote in his notebook that learning directly from community members helped him appreciate how rich and varied the world really is.",
+              questions: [
+                { q: "What is the main idea of this passage?", options: ["Sam’s class learns about living Indigenous cultures, arts, and storytelling.", "Sam forgets his notebook on the school bus.", "A class builds a wooden fort in the desert.", "Ms. Tallbear sells paintings at a bank."], answer: 0 },
+                { q: "Who welcomed the students inside the cultural center?", options: ["Sheriff Baker", "Ms. Tallbear", "Clara", "Mrs. Jenkins"], answer: 1 },
+                { q: "What kinds of art did Ms. Tallbear show the class?", options: ["Only black-and-white photographs", "Beadwork, woven baskets, and contemporary paintings", "Old metal pistols and wagons", "Plastic toys and video games"], answer: 1 },
+                { q: "What can we infer about Sam from the passage?", options: ["He was bored during the trip.", "He was curious and respectful while learning.", "He didn't like listening to stories.", "He already knew everything about art."], answer: 1 },
+                { q: "In the passage, the word 'contemporary' means:", options: ["belonging to the present or modern time", "broken and old", "impossible to see", "only from a fairy tale"], answer: 0 }
+              ]
+            }
+          ]
+        }
+      ]
+    };
+
+    /*************************************************************************
+     * 5. STATE MANAGEMENT & LOCAL STORAGE
+     *************************************************************************/
+    const STORAGE_KEY = 'ms_yasa_wild_west_v1';
+    let state = loadState();
+    let currentScreen = 'welcome';
+    let currentLevelId = null;
+    let currentQuestionIdx = 0;
+    let currentPassageIdx = 0;
+    let lockedFeedback = false;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return { unlockedLevel: 1, completedLevels: [] };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function resetProgress() {
+      state = { unlockedLevel: 1, completedLevels: [] };
+      saveState();
+      closeResetModal();
+      renderMap();
+    }
+
+    const correctMsgs = [
+      "Yeehaw! That's correct!",
+      "Great job, partner!",
+      "You're getting smarter every round!",
+      "Outstanding work, Sheriff!"
+    ];
+    const wrongMsgs = [
+      "Oops! Try again, partner!",
+      "Not quite! Give it another shot!",
+      "Keep going, Sheriff!",
+      "You can do it!"
+    ];
+
+    /*************************************************************************
+     * 6. RENDERING SCREENS
+     *************************************************************************/
+    const app = document.getElementById('app');
+
+    function renderWelcome() {
+      currentScreen = 'welcome';
+      app.innerHTML = `
+        <div class="wood-panel p-5 sm:p-8 text-center relative overflow-hidden">
+          <div class="signboard inline-block px-5 py-2 mb-4">
+            <p class="text-xs sm:text-sm tracking-widest uppercase text-[#FFE599] font-bold">Super Minds 5 – Level 5</p>
+            <h1 class="text-2xl sm:text-4xl md:text-5xl font-bold leading-tight">ENGLISH WITH MS YASA</h1>
+            <p class="text-lg sm:text-2xl font-bold text-[#FFE599]">LESSON 5: THE WILD WEST</p>
+          </div>
+
+          <p class="text-lg sm:text-xl font-extrabold text-[#C84B31] mb-2">
+            "Howdy, partner! Are you ready for a Wild West adventure?"
+          </p>
+          <p class="max-w-2xl mx-auto text-sm sm:text-base font-semibold text-[#5C3618] mb-6 leading-relaxed">
+            Welcome to the Wild West! Get ready to explore a cowboy town, solve mysteries, learn English, and complete five exciting missions. Collect all five sheriff badges and become the ultimate Wild West English Champion!
+          </p>
+
+          <div class="flex items-end justify-center gap-4 sm:gap-10 mb-6">
+            <div class="hidden sm:block">${SVGs.cactus}</div>
+            <div class="animate-bounce-slow">${SVGs.sheriff}</div>
+            <div class="animate-bounce-slow" style="animation-delay:0.4s">${SVGs.cowgirl}</div>
+            <div class="hidden sm:block">${SVGs.cactus}</div>
+          </div>
+
+          <button id="start-adventure-btn" class="btn-cowboy btn-gold px-8 py-4 text-xl sm:text-2xl font-bold tracking-wide">
+            🚀 START ADVENTURE
+          </button>
+
+          <div class="mt-5 text-xs sm:text-sm font-bold text-[#7B431E]">
+            5 LEVELS • 100 MCQs • 5 BADGES • 1 GOLDEN SHERIFF
+          </div>
+        </div>
+      `;
+
+      document.getElementById('start-adventure-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderMap();
+      });
+    }
+
+    function renderMap() {
+      currentScreen = 'map';
+      const allBadgesEarned = state.completedLevels.length === 5;
+
+      const levelCards = GAME_DATA.levels.map(lvl => {
+        const isUnlocked = lvl.id <= state.unlockedLevel;
+        const isCompleted = state.completedLevels.includes(lvl.id);
+
+        let statusBadge = '';
+        let cardClass = 'opacity-65 grayscale';
+        let btnHtml = `<button disabled class="btn-cowboy bg-gray-400 text-white px-4 py-2 text-sm cursor-not-allowed w-full">🔒 Locked</button>`;
+
+        if (isCompleted) {
+          statusBadge = `<span class="bg-[#4E9F3D] text-white text-xs font-bold px-2.5 py-0.5 rounded-full">✓ 100% Complete</span>`;
+          cardClass = 'border-[#4E9F3D]';
+          btnHtml = `<button data-level="${lvl.id}" class="play-lvl-btn btn-cowboy btn-green px-4 py-2 text-sm w-full">🔁 Play Again</button>`;
+        } else if (isUnlocked) {
+          statusBadge = `<span class="bg-[#F5B82E] text-[#4F2911] text-xs font-bold px-2.5 py-0.5 rounded-full">★ Unlocked</span>`;
+          cardClass = 'border-[#C67C3B]';
+          btnHtml = `<button data-level="${lvl.id}" class="play-lvl-btn btn-cowboy btn-gold px-4 py-2 text-sm w-full">▶ Start Level ${lvl.id}</button>`;
+        }
+
+        return `
+          <div class="bg-[#FFFDF7] border-4 ${cardClass} rounded-2xl p-4 shadow-md flex flex-col justify-between transition transform ${isUnlocked ? 'hover:-translate-y-1' : ''}">
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-2xl">${lvl.icon}</span>
+                ${statusBadge}
+              </div>
+              <h3 class="font-display text-lg font-bold text-[#4F2911] leading-snug mb-1">Level ${lvl.id}: ${lvl.shortTitle}</h3>
+              <p class="text-xs font-bold text-[#7B431E] mb-3">20 MCQs • ${lvl.badgeName}</p>
+            </div>
+            ${btnHtml}
+          </div>
+        `;
+      }).join('');
+
+      const badgesHtml = GAME_DATA.levels.map(lvl => {
+        const earned = state.completedLevels.includes(lvl.id);
+        return `
+          <div class="flex flex-col items-center p-2 rounded-xl ${earned ? 'bg-[#FFF2CC] border-2 border-[#F5B82E]' : 'opacity-35 grayscale'}">
+            ${SVGs.badge(earned ? lvl.badgeColor : '#999', 'w-11 h-11')}
+            <span class="text-[11px] font-bold text-center mt-1 leading-tight">${lvl.shortTitle}</span>
+          </div>
+        `;
+      }).join('');
+
+      app.innerHTML = `
+        <div class="wood-panel p-5 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7B431E]">🗺️ Wild West Adventure Map</h2>
+              <p class="text-sm font-semibold text-[#5C3618]">Score 100% (20/20) on each level to unlock the next!</p>
+            </div>
+            <button id="open-reset-btn" class="btn-cowboy btn-terracotta px-3.5 py-1.5 text-xs sm:text-sm">Reset Progress</button>
+          </div>
+
+          <!-- Badges Shelf -->
+          <div class="bg-[#FFF8E7] border-3 border-[#C67C3B] rounded-2xl p-3 mb-6">
+            <p class="text-xs font-extrabold uppercase tracking-wider text-[#7B431E] mb-2 text-center">Your Sheriff Badges (${state.completedLevels.length}/5)</p>
+            <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
+              ${badgesHtml}
+            </div>
+          </div>
+
+          <!-- 5 Levels Grid -->
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-4">
+            ${levelCards}
+          </div>
+
+          ${allBadgesEarned ? `
+            <div class="text-center mt-6">
+              <button id="view-victory-btn" class="btn-cowboy btn-gold px-6 py-3 text-lg">🏆 View Victory Screen!</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      document.querySelectorAll('.play-lvl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          AudioEngine.playClick();
+          openLevelIntro(parseInt(btn.dataset.level, 10));
+        });
+      });
+
+      document.getElementById('open-reset-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        document.getElementById('reset-modal').classList.remove('hidden');
+        document.getElementById('reset-modal').classList.add('flex');
+      });
+
+      const vBtn = document.getElementById('view-victory-btn');
+      if (vBtn) vBtn.addEventListener('click', () => {
+        AudioEngine.playBadgeFanfare();
+        renderVictory();
+      });
+    }
+
+    function openLevelIntro(levelId) {
+      currentLevelId = levelId;
+      currentQuestionIdx = 0;
+      currentPassageIdx = 0;
+      lockedFeedback = false;
+
+      const lvl = GAME_DATA.levels.find(l => l.id === levelId);
+      app.innerHTML = `
+        <div class="wood-panel p-5 sm:p-8 text-center">
+          <div class="text-5xl mb-2">${lvl.icon}</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#7B431E] mb-2">${lvl.title}</h2>
+          <p class="max-w-2xl mx-auto text-sm sm:text-base font-semibold text-[#5C3618] mb-5">${lvl.intro}</p>
+
+          ${lvl.grammarHtml ? `<div class="mb-6">${lvl.grammarHtml}</div>` : ''}
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button id="back-to-map-btn" class="btn-cowboy btn-blue px-5 py-2.5 text-base">⬅ Back to Map</button>
+            <button id="begin-level-btn" class="btn-cowboy btn-gold px-7 py-2.5 text-lg">🎯 Begin Mission!</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('back-to-map-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderMap();
+      });
+      document.getElementById('begin-level-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderQuestion();
+      });
+    }
+
+    function renderQuestion() {
+      const lvl = GAME_DATA.levels.find(l => l.id === currentLevelId);
+      lockedFeedback = false;
+
+      // Determine current question object & global question number
+      let qObj, qNum, totalQ = 20, passageHtml = '';
+      if (lvl.id === 5) {
+        const passage = lvl.passages[currentPassageIdx];
+        qObj = passage.questions[currentQuestionIdx];
+        qNum = currentPassageIdx * 5 + currentQuestionIdx + 1;
+        passageHtml = `
+          <div class="bg-[#FFF2CC] border-3 border-[#C67C3B] rounded-2xl p-4 sm:p-5 mb-5 text-left shadow-inner">
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-[#7B431E] text-[#FFF8E7] text-xs font-bold px-3 py-1 rounded-full">Reading ${currentPassageIdx + 1} of 4</span>
+              <span class="text-xs font-bold text-[#7B431E]">Question ${currentQuestionIdx + 1}/5 for this story</span>
+            </div>
+            <h3 class="font-display text-lg sm:text-xl font-bold text-[#4F2911] mb-2">${passage.title}</h3>
+            <p class="text-sm sm:text-base leading-relaxed text-[#4F2911] font-semibold">${passage.text}</p>
+          </div>
+        `;
+      } else {
+        qObj = lvl.questions[currentQuestionIdx];
+        qNum = currentQuestionIdx + 1;
+      }
+
+      const progressPct = Math.round(((qNum - 1) / totalQ) * 100);
+      const letters = ['A', 'B', 'C', 'D'];
+
+      const optionsHtml = qObj.options.map((opt, idx) => `
+        <button data-idx="${idx}" class="btn-option opt-btn w-full px-4 py-3.5 text-base sm:text-lg flex items-center gap-3">
+          <span class="w-8 h-8 rounded-full bg-[#F5B82E] border-2 border-[#4F2911] flex items-center justify-center font-display text-sm font-bold shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      app.innerHTML = `
+        <div class="wood-panel p-4 sm:p-7">
+          <!-- Top Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span class="font-display text-sm sm:text-base font-bold text-[#7B431E]">${lvl.icon} Level ${lvl.id}: ${lvl.shortTitle}</span>
+            <span class="bg-[#7B431E] text-[#FFF8E7] text-xs sm:text-sm font-bold px-3 py-1 rounded-full">Question ${qNum} / ${totalQ}</span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-4 bg-[#E6D5B8] border-2 border-[#7B431E] rounded-full overflow-hidden mb-5">
+            <div class="h-full bg-gradient-to-r from-[#F5B82E] to-[#4E9F3D] transition-all duration-300" style="width:${progressPct}%"></div>
+          </div>
+
+          ${passageHtml}
+
+          <!-- Question Text -->
+          <div class="bg-[#FFFDF7] border-3 border-[#B87D4B] rounded-2xl p-4 sm:p-5 mb-4">
+            <p class="text-lg sm:text-xl font-extrabold text-[#4F2911] leading-snug">${qObj.q}</p>
+          </div>
+
+          <!-- Options -->
+          <div class="grid gap-3 ${lvl.id === 2 ? 'sm:grid-cols-2' : 'grid-cols-1'} mb-4">
+            ${optionsHtml}
+          </div>
+
+          <!-- Feedback Banner -->
+          <div id="feedback-box" class="hidden rounded-2xl p-3.5 text-center font-display text-lg font-bold mb-3"></div>
+
+          <div class="flex items-center justify-between mt-2">
+            <button id="q-back-map" class="btn-cowboy btn-blue px-4 py-2 text-sm">⬅ Map</button>
+            <button id="next-q-btn" class="btn-cowboy btn-gold px-6 py-2 text-base hidden">Next Question ➡</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('q-back-map').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderMap();
+      });
+
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (lockedFeedback) return;
+          const chosen = parseInt(btn.dataset.idx, 10);
+          const fb = document.getElementById('feedback-box');
+
+          if (chosen === qObj.answer) {
+            lockedFeedback = true;
+            btn.classList.add('correct');
+            AudioEngine.playCorrect();
+            const msg = correctMsgs[Math.floor(Math.random() * correctMsgs.length)];
+            fb.className = 'rounded-2xl p-3.5 text-center font-display text-lg font-bold mb-3 bg-[#D4F7C5] border-2 border-[#2E7D32] text-[#1B5E20]';
+            fb.textContent = '🎉 ' + msg;
+            fb.classList.remove('hidden');
+
+            document.querySelectorAll('.opt-btn').forEach(b => b.disabled = true);
+            const nextBtn = document.getElementById('next-q-btn');
+            nextBtn.classList.remove('hidden');
+            nextBtn.addEventListener('click', () => {
+              AudioEngine.playClick();
+              advanceQuestion();
+            });
+          } else {
+            // Wrong answer: highlight red, DO NOT reveal correct answer, allow retry
+            btn.classList.add('wrong');
+            AudioEngine.playWrong();
+            const msg = wrongMsgs[Math.floor(Math.random() * wrongMsgs.length)];
+            fb.className = 'rounded-2xl p-3.5 text-center font-display text-lg font-bold mb-3 bg-[#FFD6D6] border-2 border-[#C62828] text-[#8E0000]';
+            fb.textContent = '🤠 ' + msg;
+            fb.classList.remove('hidden');
+            setTimeout(() => btn.classList.remove('wrong'), 700);
+          }
+        });
+      });
+    }
+
+    function advanceQuestion() {
+      const lvl = GAME_DATA.levels.find(l => l.id === currentLevelId);
+      if (lvl.id === 5) {
+        if (currentQuestionIdx < 4) {
+          currentQuestionIdx++;
+          renderQuestion();
+        } else if (currentPassageIdx < 3) {
+          currentPassageIdx++;
+          currentQuestionIdx = 0;
+          renderQuestion();
+        } else {
+          completeLevel(lvl);
+        }
+      } else {
+        if (currentQuestionIdx < lvl.questions.length - 1) {
+          currentQuestionIdx++;
+          renderQuestion();
+        } else {
+          completeLevel(lvl);
+        }
+      }
+    }
+
+    function completeLevel(lvl) {
+      if (!state.completedLevels.includes(lvl.id)) {
+        state.completedLevels.push(lvl.id);
+      }
+      if (lvl.id < 5 && state.unlockedLevel <= lvl.id) {
+        state.unlockedLevel = lvl.id + 1;
+      }
+      saveState();
+
+      AudioEngine.playBadgeFanfare();
+      launchConfetti(3500);
+
+      if (lvl.id === 5) {
+        renderVictory();
+        return;
+      }
+
+      app.innerHTML = `
+        <div class="wood-panel p-6 sm:p-10 text-center">
+          <div class="flex justify-center mb-3 animate-bounce-slow">
+            ${SVGs.badge(lvl.badgeColor, 'w-28 h-28')}
+          </div>
+          <p class="text-sm font-extrabold uppercase tracking-widest text-[#4E9F3D] mb-1">PERFECT SCORE! 100% COMPLETED!</p>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-[#7B431E] mb-2">NEXT LEVEL UNLOCKED!</h2>
+          <p class="text-base sm:text-lg font-bold text-[#5C3618] mb-6">
+            You earned the <span class="text-[#C84B31]">${lvl.badgeName}</span>!
+          </p>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button id="comp-map-btn" class="btn-cowboy btn-blue px-6 py-3 text-base">🗺️ Back to Map</button>
+            <button id="comp-next-btn" class="btn-cowboy btn-gold px-7 py-3 text-lg">➡ Start Level ${lvl.id + 1}</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('comp-map-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderMap();
+      });
+      document.getElementById('comp-next-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        openLevelIntro(lvl.id + 1);
+      });
+    }
+
+    function renderVictory() {
+      launchConfetti(5000);
+      const badgesHtml = GAME_DATA.levels.map(lvl => `
+        <div class="flex flex-col items-center bg-[#FFF2CC] border-2 border-[#F5B82E] rounded-xl p-2">
+          ${SVGs.badge(lvl.badgeColor, 'w-12 h-12')}
+          <span class="text-[11px] font-bold mt-1 text-center">${lvl.shortTitle}</span>
+        </div>
+      `).join('');
+
+      app.innerHTML = `
+        <div class="wood-panel p-6 sm:p-10 text-center">
+          ${SVGs.trophy}
+          <h2 class="font-display text-3xl sm:text-5xl font-bold text-[#C84B31] mt-2 mb-1">CONGRATULATIONS, SHERIFF!</h2>
+          <p class="text-base sm:text-lg font-bold text-[#7B431E] mb-4">
+            You have successfully completed all five levels of:<br>
+            <span class="text-[#4F2911]">ENGLISH WITH MS YASA – LESSON 5: THE WILD WEST</span>
+          </p>
+
+          <div class="bg-[#FFFDF7] border-3 border-[#C67C3B] rounded-2xl p-4 max-w-lg mx-auto mb-5 text-left text-sm font-bold text-[#5C3618]">
+            <p class="text-center text-[#7B431E] uppercase tracking-wider mb-2">You Have Mastered:</p>
+            <ul class="space-y-1 pl-4 list-disc">
+              <li>Wild West Vocabulary (20/20)</li>
+              <li>Made of and Used for (20/20)</li>
+              <li>Possessive Apostrophes (20/20)</li>
+              <li>Used to (20/20)</li>
+              <li>Reading Comprehension (20/20)</li>
+            </ul>
+          </div>
+
+          <div class="signboard inline-block px-6 py-2 mb-5">
+            <p class="text-xs uppercase text-[#FFE599] font-bold">You are officially a:</p>
+            <p class="font-display text-xl sm:text-2xl font-bold">WILD WEST ENGLISH CHAMPION!</p>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-5 gap-2 max-w-2xl mx-auto mb-6">
+            ${badgesHtml}
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3">
+            <button id="victory-map-btn" class="btn-cowboy btn-blue px-6 py-3 text-base">🗺️ Adventure Map</button>
+            <button id="play-again-btn" class="btn-cowboy btn-gold px-7 py-3 text-lg">🤠 PLAY AGAIN</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('victory-map-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderMap();
+      });
+      document.getElementById('play-again-btn').addEventListener('click', () => {
+        AudioEngine.playClick();
+        renderMap();
+      });
+    }
+
+    /*************************************************************************
+     * 7. GLOBAL EVENT LISTENERS
+     *************************************************************************/
+    function closeResetModal() {
+      const m = document.getElementById('reset-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('home-btn').addEventListener('click', () => {
+      AudioEngine.playClick();
+      renderMap();
+    });
+    document.getElementById('music-toggle').addEventListener('click', AudioEngine.toggleMusic);
+    document.getElementById('sfx-toggle').addEventListener('click', AudioEngine.toggleSFX);
+    document.getElementById('volume-slider').addEventListener('input', e => AudioEngine.setVolume(e.target.value));
+    document.getElementById('cancel-reset-btn').addEventListener('click', () => {
+      AudioEngine.playClick();
+      closeResetModal();
+    });
+    document.getElementById('confirm-reset-btn').addEventListener('click', () => {
+      AudioEngine.playClick();
+      resetProgress();
+    });
+
+    // Boot App
+    renderWelcome();
+  </script>
+</body>
+</html>
